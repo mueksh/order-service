@@ -9,7 +9,7 @@ public class OrderMapper {
 
     public OrderResponse mapToOrderResponse(Order order) {
         return OrderResponse.builder()
-                .id(order.getId())
+                .id(order.getOrderId())
                 .userId(order.getUserId())
                 .totalAmount(order.getTotalAmount())
                 .status(order.getStatus())

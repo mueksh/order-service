@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface OrderRepository extends MongoRepository<Order, String> {
+    boolean existsByUserIdAndOrderItemsProductId(String userId, String productId);
 }

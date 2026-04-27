@@ -19,7 +19,7 @@ import java.util.List;
 @Data
 public class Order {
     @Id
-    private String id;
+    private String orderId;
     private String userId;
     private BigDecimal totalAmount;
     private String status;

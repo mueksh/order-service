@@ -28,6 +28,7 @@ public class OrderController {
         return new ResponseEntity<>(orderResponse, HttpStatus.CREATED);
     }
 
+
     // Retrieve all orders
     @GetMapping
     public ResponseEntity<List<OrderResponse>> getAllOrders() {
@@ -42,5 +43,14 @@ public class OrderController {
         log.info("Fetching order with ID: {}", id);
         OrderResponse orderResponse = orderService.getOrderById(id);
         return new ResponseEntity<>(orderResponse, HttpStatus.OK);
+    }
+
+    @GetMapping("/verified")
+    public ResponseEntity<Boolean> hasPurchased(
+            @RequestParam String userId,
+            @RequestParam String productId) {
+        log.info("Checking if user {} has purchased product {}", userId, productId);
+        Boolean hasPurchased = orderService.hasPurchased(userId, productId);
+        return ResponseEntity.ok(hasPurchased);
     }
 }
